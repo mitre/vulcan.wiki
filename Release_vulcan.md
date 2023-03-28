@@ -13,8 +13,17 @@ We will need to edit and review the draft release to add the release notes and a
 
 1. Navigate to the main page of the Vulcan repository.
 2. To the right of the list of files, click Releases.
-[insert local img here]
-3. At the top of the page, click on the edit button on the latest draf release. [add local img here]
+
+<img width="848" alt="Screenshot 2023-03-28 at 3 27 02 PM" src="https://user-images.githubusercontent.com/46642178/228362808-0f86c58d-ae6e-4ab0-8c92-e6c2dc1728b2.png">
+
+---
+
+3. At the top of the page, click on the edit button on the latest draf release.
+
+<img width="1296" alt="Screenshot 2023-03-28 at 3 30 32 PM" src="https://user-images.githubusercontent.com/46642178/228362763-180f999b-2dc8-42f6-9f96-706cc8dde6c3.png">
+
+---
+
 4. Click on "Generate release notes" above the description field on the right to automatically generate release notes. The notes are generated based on the pull requests since the last release.
 5. Manually review the release notes, making sure the changes are well-categorized and accurate.
 6. Update the release version tag as needed, following the Semantic Versioning principle (major, minor, or patch). This should be based on the changes included in the release. In general, we will bump the patch number if changes only include dependencies update and bugs fixes. Bump the minor number if changes include new features, and the major number if changes include breaking changes that may break existing functionalities.
