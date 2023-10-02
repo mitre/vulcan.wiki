@@ -82,7 +82,7 @@ However, additional verification needs to be done before publishing the release.
 4. If any fixes are pushed to the repository, make sure to regenerate the release notes and the assets to capture the update.
 5. Pull the latest vulcan docker image `mitre/vulcan:latest` and run it with `docker compose`.
 
->> Ensure you have setup your docker secrets with ./setup-docker-env.sh. Also replace `build: .` with `image: mitre/mitre:latest` in the `docker-compose.yml`. You can also build the image locally and test it. Just make sure to pull the most up to date code from the master branch.
+>> Ensure you have setup your docker secrets with ./setup-docker-secrets.sh. Also replace `build: .` with `image: mitre/mitre:latest` in the `docker-compose.yml`. You can also build the image locally and test it. Just make sure to pull the most up to date code from the master branch.
 
 6. If any issues, address them and repeat the testing process.
 
