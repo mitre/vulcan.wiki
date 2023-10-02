@@ -19,7 +19,7 @@ We will need to edit and review the draft release to add the release notes and a
 
 ---
 
-3. At the top of the page, click on the edit button on the latest draf release.
+3. At the top of the page, click on the edit button on the latest draft release. If there's no draft release, create one by clicking on `Draft a new release`
 
 <img width="1296" alt="Screenshot 2023-03-28 at 3 30 32 PM" src="https://user-images.githubusercontent.com/46642178/228362763-180f999b-2dc8-42f6-9f96-706cc8dde6c3.png">
 
