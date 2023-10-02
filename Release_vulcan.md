@@ -6,7 +6,7 @@
 - Familiarize yourself with the project's automated workflows.
 
 ## Create a new release
-A draft release is automatically created every 14 days by the `create-draft-release.yml` workflow. The workflow also create a new tag by increasing the patch number of the previous release tag. The source code (zip & tar.gz)are also provided in the assets.
+A draft release is automatically created every 14 days by the `create-draft-release.yml` workflow. The workflow also create a new tag by increasing the patch number of the previous release tag. The source code (zip & tar.gz) are also provided in the assets.
 
 We will need to edit and review the draft release to add the release notes and adjust the version tag as needed.
 ### Review the Draft Release
