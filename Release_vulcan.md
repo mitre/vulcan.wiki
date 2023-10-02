@@ -8,6 +8,7 @@
 ## Create a new release
 A draft release is automatically created every 14 days by the `create-draft-release.yml` workflow. The workflow also create a new tag by increasing the patch number of the previous release tag. The source code (zip & tar.gz) are also provided in the assets.
 
+
 We will need to edit and review the draft release to add the release notes and adjust the version tag as needed.
 ### Review the Draft Release
 
@@ -29,6 +30,42 @@ We will need to edit and review the draft release to add the release notes and a
 6. Update the release version tag as needed, following the Semantic Versioning principle (major, minor, or patch). This should be based on the changes included in the release. In general, we will bump the patch number if changes only include dependencies update and bugs fixes. Bump the minor number if changes include new features, and the major number if changes include breaking changes that may break existing functionalities.
 
 > You are encouraged to discuss major changes with the team before proceeding.
+
+### Update Necessary Files
+
+1. On your vulcan local environment:
+
+      a. Checkout to the master branch `git checkout master` if not already on master.
+
+      b. Ensure that your local master branch is up to date with `origin/master` by running `git pull`
+
+ 2. Update the necessary files:
+
+      a. Update `VERSION` file with the new version number.
+      
+      b. Update `package.json` file: update the `version` field in this file with the new version number
+
+      c. Update `README.md` file: update the `Latest Release` section by updating the version number to the new one
+
+<img width="1010" alt="Screenshot 2023-10-02 at 2 27 30 PM" src="https://github.com/mitre/vulcan/assets/46642178/70e7f830-490e-4a70-9881-36cca43918a4">
+
+      d. Update the `CHANGELOG.md` file: This is done using the `github_changelog_generator` gem.
+
+        - Install the gem locally: `gem install github_changelog_generator`
+
+        - Edit the generator param file `.github_changelog_generator`: change the `future-release` param to the new release number.
+
+        - Because GitHub only allows 50 unauthenticated requests per hour, it's better to run the generator script with authentication by using a token. If you do not already have a valid GitHub token, follow these [instructions](https://github.com/github-changelog-generator/github-changelog-generator#github-token) to generate one.
+
+        - Run the following command to generate the new changelog: `github_changelog_generator --token <your-40-digit-token>`
+
+ 3. Commit and Push the Changes:
+
+      ```bash
+        git add .
+        git commit -s -m "<The New Release Version Number (e.g. v2.1.4)>"
+        git push
+      ```
 
 The draft release creation also trigger the test to run and the build and push of the docker image (`run-tests.yml` and `push-to-docker.yml` workflows).
 
@@ -58,10 +95,5 @@ However, additional verification needs to be done before publishing the release.
 
 1. Once all checks have been completed and are successful, go back to the draft release, click on the edit button, then click on "Publish release" to publish the new Vulcan release.
 
-## Update the CHANGELOG.md File
-
-1. Copy the release notes from the published release.
-2. Update the `CHANGELOG.md` file in the repository with the release notes, following the guiding principles of [Keep a Changelog](https://keepachangelog.com/).
-3. Commit and push the updated `CHANGELOG.md` file to the repository.
 
 With these steps completed, you have successfully published a new Vulcan release.
