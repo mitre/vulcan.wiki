@@ -47,17 +47,18 @@ We will need to edit and review the draft release to add the release notes and a
 
       c. Update `README.md` file: update the `Latest Release` section by updating the version number to the new one
 
-<img width="1010" alt="Screenshot 2023-10-02 at 2 27 30 PM" src="https://github.com/mitre/vulcan/assets/46642178/70e7f830-490e-4a70-9881-36cca43918a4">
+      <img width="1010" alt="Screenshot 2023-10-02 at 2 27 30 PM" src="https://github.com/mitre/vulcan/assets/46642178/70e7f830-490e-4a70-9881-36cca43918a4">
+      
 
       d. Update the `CHANGELOG.md` file: This is done using the `github_changelog_generator` gem.
 
-        - Install the gem locally: `gem install github_changelog_generator`
+      - Install the gem locally: `gem install github_changelog_generator`
 
-        - Edit the generator param file `.github_changelog_generator`: change the `future-release` param to the new release number.
+      - Edit the generator param file `.github_changelog_generator`: change the `future-release` param to the new release number.
 
-        - Because GitHub only allows 50 unauthenticated requests per hour, it's better to run the generator script with authentication by using a token. If you do not already have a valid GitHub token, follow these [instructions](https://github.com/github-changelog-generator/github-changelog-generator#github-token) to generate one.
+      - Because GitHub only allows 50 unauthenticated requests per hour, it's better to run the generator script with authentication by using a token. If you do not already have a valid GitHub token, follow these [instructions](https://github.com/github-changelog-generator/github-changelog-generator#github-token) to generate one.
 
-        - Run the following command to generate the new changelog: `github_changelog_generator --token <your-40-digit-token>`
+      - Run the following command to generate the new changelog: `github_changelog_generator --token <your-40-digit-token>`
 
  3. Commit and Push the Changes:
 
