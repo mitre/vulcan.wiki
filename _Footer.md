@@ -1,0 +1,1 @@
+A web application to streamline the development of STIGs from SRGs
