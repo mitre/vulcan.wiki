@@ -7,6 +7,6 @@ _**Security Guidance Authorship App**_
 </div>
 
 ***
-### Table of Content
+### Table of Contents
 * [Home](https://github.com/mitre/vulcan/wiki)
 * [How to create a release](https://github.com/mitre/vulcan/wiki/Releasing-Vulcan)
