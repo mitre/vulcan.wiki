@@ -38,7 +38,7 @@ Vulcan is a tool to help streamline the process of creating STIG-ready security 
     </tr>
     <tr>
       <td>
-       <a href="https://github.com/mitre/heimdall2/wiki/Vulcan-Server-Security-Control-Responses">Vulcan Server Security Control Responses</a>
+       <a href="https://github.com/mitre/vulcan/wiki/Vulcan-Server-Security-Control-Responses">Vulcan Server Security Control Responses</a>
       </td>
       <td>Based on the Application Security & Development STIG guidance</td>
     </tr>
