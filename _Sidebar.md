@@ -9,4 +9,7 @@ _**Security Guidance Authorship App**_
 ***
 ### Table of Contents
 * [Home](https://github.com/mitre/vulcan/wiki)
+* [Configuring Vulcan](https://github.com/mitre/vulcan/wiki/Configuring-Vulcan)
+* [Installing Vulcan](https://github.com/mitre/vulcan/wiki/Installing-Vulcan)
 * [How to create a release](https://github.com/mitre/vulcan/wiki/Releasing-Vulcan)
+* [Vulcan Server Security Control Responses](https://github.com/mitre/vulcan/wiki/Vulcan-Server-Security-Control-Responses)
