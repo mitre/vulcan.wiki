@@ -1,8 +1,8 @@
-Welcome to the Vulcan wiki!
+### Welcome to the Vulcan wiki!
 
 Vulcan is a tool to help streamline the process of creating STIG-ready security guidance documentation and InSpec automated validation profiles.
 
---
+---
 
 <table border=1 width=100%>
   <thead>
