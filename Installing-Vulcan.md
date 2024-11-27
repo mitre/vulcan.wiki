@@ -93,4 +93,4 @@ bundle exec rails stig_and_srg_puller:pull
 You can set the frequency of this task according to your preference or needs. However, it's important to consider the volume of data being pulled
 and the impact on the application's performance when deciding on the frequency.
 
->> Please refer to your hosting platform's documentation or support services for specific instructions on how to set up scheduled tasks or cron jobs.
+Please refer to your hosting platform's documentation or support services for specific instructions on how to set up scheduled tasks or cron jobs.
