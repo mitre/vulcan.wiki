@@ -2,6 +2,8 @@
 
 Vulcan is a tool to help streamline the process of creating STIG-ready security guidance documentation and InSpec automated validation profiles.
 
+Documentation can also be found in ~/docs and online at [vulcan.mitre.org/docs](https://vulcan.mitre.org/docs)
+
 ---
 
 <table border=1 width=100%>
