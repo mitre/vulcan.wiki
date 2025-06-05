@@ -268,3 +268,5 @@ Rails.application.config.session_store :cookie_store,
    - Test logout from both app and Okta
    - Test session timeout behavior
    - Test with multiple browser tabs
+
+[vulcan-okta-auth-fixes.zip](https://github.com/user-attachments/files/20616258/vulcan-okta-auth-fixes.zip)
