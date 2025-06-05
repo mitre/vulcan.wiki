@@ -1,5 +1,13 @@
 # Okta OIDC Setup Guide for Vulcan
 
+## Overview
+
+This guide covers the complete setup for Okta authentication in Vulcan, including solutions for common issues like:
+- Users not being prompted for 2FA on subsequent logins
+- Session persistence issues
+- Proper logout implementation
+- CSRF token problems
+
 ## Working Environment Variables Configuration
 
 Based on a proven working setup, here's the complete configuration for Okta authentication:
@@ -112,19 +120,151 @@ production:
   <<: *defaults
 ```
 
+## Additional Security Configurations
+
+### 1. Implement Proper Logout with Session Cleanup
+
+Create a custom sessions controller to handle both local and Okta session termination:
+
+```ruby
+# app/controllers/sessions_controller.rb
+class SessionsController < Devise::SessionsController
+  def destroy
+    id_token = session[:id_token]
+    session.clear
+    reset_session
+    
+    if Settings.oidc.enabled && id_token
+      # Construct Okta logout URL
+      okta_logout_params = {
+        id_token_hint: id_token,
+        post_logout_redirect_uri: root_url
+      }.to_query
+      
+      okta_logout_url = "https://#{ENV['VULCAN_OIDC_HOST']}/oauth2/default/v1/logout?#{okta_logout_params}"
+      redirect_to okta_logout_url, allow_other_host: true
+    else
+      super
+    end
+  end
+end
+```
+
+Update routes to use the custom controller:
+```ruby
+# config/routes.rb
+devise_for :users, controllers: {
+  omniauth_callbacks: 'users/omniauth_callbacks',
+  registrations: 'users/registrations',
+  sessions: 'sessions'
+}
+```
+
+### 2. Store ID Token for Logout
+
+Modify the OmniAuth callback to store the ID token:
+
+```ruby
+# app/controllers/users/omniauth_callbacks_controller.rb
+def oidc
+  auth = request.env['omniauth.auth']
+  user = User.from_omniauth(auth)
+  
+  # Store ID token for logout
+  session[:id_token] = auth.credentials.id_token if auth.credentials.id_token
+  
+  flash.notice = I18n.t('devise.sessions.signed_in')
+  sign_in_and_redirect(user)
+end
+```
+
+### 3. Add CSRF Protection for OmniAuth
+
+Ensure CSRF protection is properly configured:
+
+```ruby
+# config/initializers/omniauth.rb
+Rails.application.config.middleware.use OmniAuth::Builder do
+  # This handles CSRF protection
+  provider :developer unless Rails.env.production?
+end
+
+# Ensure omniauth-rails_csrf_protection gem is in Gemfile
+```
+
+### 4. Configure Session Security
+
+Add session security settings:
+
+```ruby
+# config/initializers/session_store.rb
+Rails.application.config.session_store :cookie_store, 
+  key: '_vulcan_session',
+  secure: Rails.env.production?, # HTTPS only in production
+  httponly: true,
+  same_site: :lax # Prevents CSRF attacks
+```
+
 ## Troubleshooting
 
 ### Users not prompted for 2FA
-- Add `prompt: 'login'` to force re-authentication
-- Clear browser cookies for the Okta domain
-- Ensure Okta policies require 2FA for the application
+1. Add `prompt: 'login'` to force re-authentication
+2. Clear browser cookies for both your app and Okta domains
+3. Ensure Okta policies require 2FA for the application
+4. Check Okta's session lifetime settings (shorter = more frequent 2FA)
+
+### "Invalid Credentials" Error
+1. Verify all environment variables are set correctly
+2. Ensure you're using the correct authorization server (`/oauth2/default` or custom)
+3. Check that redirect URI matches exactly (protocol, domain, path)
+4. Verify client ID and secret are correct
 
 ### Login redirect issues
-- Verify the redirect URI matches exactly (including trailing slashes)
-- Check that VULCAN_APP_URL is set correctly
-- Ensure HTTPS is used in production
+1. Verify the redirect URI matches exactly (including trailing slashes)
+2. Check that VULCAN_APP_URL is set correctly and includes protocol (https://)
+3. Ensure HTTPS is used in production
+4. Add redirect URI to Okta app's allowed list
 
 ### Session timeout issues
-- Check `Settings.local_login.session_timeout` configuration
-- Verify Devise `:timeoutable` is configured properly
-- Consider Okta session lifetime settings
+1. Check `Settings.local_login.session_timeout` configuration
+2. Verify Devise `:timeoutable` is configured properly
+3. Consider Okta session lifetime settings
+4. Implement activity-based session extension if needed
+
+### CSRF Token Errors
+1. Ensure `omniauth-rails_csrf_protection` gem is installed
+2. Verify `protect_from_forgery` is enabled in ApplicationController
+3. Check that session cookies are properly configured
+
+## Best Practices
+
+1. **Use Discovery Endpoint**: Consider using OIDC discovery for automatic configuration:
+   ```ruby
+   # In vulcan.yml
+   discovery: true
+   issuer: https://your-domain.okta.com/oauth2/default
+   ```
+
+2. **Monitor Auth Logs**: Enable detailed logging in development:
+   ```ruby
+   # config/initializers/omniauth.rb
+   OmniAuth.config.logger = Rails.logger if Rails.env.development?
+   ```
+
+3. **Handle Auth Failures Gracefully**:
+   ```ruby
+   # app/controllers/application_controller.rb
+   def after_sign_in_path_for(resource)
+     stored_location_for(resource) || projects_path
+   end
+   
+   def after_sign_out_path_for(resource_or_scope)
+     new_user_session_path
+   end
+   ```
+
+4. **Test Integration Thoroughly**:
+   - Test login flow with 2FA enabled
+   - Test logout from both app and Okta
+   - Test session timeout behavior
+   - Test with multiple browser tabs
